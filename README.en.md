@@ -8,7 +8,9 @@
 
 Chinese: [README.md](README.md)
 
-## First Skill: Siao Event Map
+## Skills
+
+### Siao Event Map
 
 `siao-event-map` structures public event materials, screenshots, long posts, statements, news links, PDFs, comments, and complex narrative materials into:
 
@@ -24,6 +26,12 @@ Chinese: [README.md](README.md)
 It is not limited to online controversies. The same method can help readers map complex novels, history, policy documents, company incidents, and long-form investigations.
 
 In Codex or ChatGPT environments with `imagegen`, `siao-event-map` can call `$imagegen` after the structured analysis to create PNG relationship maps, timeline cards, evidence-layer visuals, or reading aids. When the user asks for an image, do not substitute SVG, HTML, Mermaid-only output, or code-native diagrams.
+
+### Siao World Cup Match Predictor
+
+`siao-worldcup-match-predictor` creates source-labeled FIFA World Cup pre-match prediction briefs and completed-match reviews. It checks schedule, squads, injuries, tactics, rest/travel, weather, public sentiment, expert views, and public market movement before giving probabilities, likely scorelines, confidence, data gaps, and risk factors.
+
+It is football analysis only. It does not provide betting advice, staking plans, parlays, bookmaker selection, handicap picks, or guaranteed outcomes.
 
 ## Example
 
@@ -76,7 +84,7 @@ Manual single-skill install:
 
 ```bash
 git clone https://github.com/<your-github-user>/siao-skills.git
-cp -R siao-skills/skills/siao-event-map ~/.codex/skills/siao-event-map
+cp -R siao-skills/skills/<skill-name> ~/.codex/skills/<skill-name>
 ```
 
 ## Skills
@@ -84,10 +92,18 @@ cp -R siao-skills/skills/siao-event-map ~/.codex/skills/siao-event-map
 | Skill | Use for | Status |
 |---|---|---|
 | `siao-event-map` | Public events, disputes, screenshots, PDFs, timelines, relationship maps, evidence credibility, complex narrative reading, image explainers | MVP |
+| `siao-worldcup-match-predictor` | FIFA World Cup pre-match prediction briefs, win/draw/loss probabilities, scoreline forecasts, advancement probabilities, completed-match prediction reviews | MVP |
+
+## Example Prompts
+
+```text
+Use $siao-worldcup-match-predictor to create a World Cup Team A vs Team B pre-match prediction brief with probabilities, likely scoreline, data gaps, and risk factors. Do not provide betting advice.
+```
 
 ## Principles
 
 - Each skill must be independently distributable.
 - `SKILL.md` stays concise; long templates and examples live in `references/`.
 - Real-person disputes use source-labeled, privacy-preserving, non-defamatory language.
+- Predictions include source timestamps, data gaps, confidence levels, and non-betting boundaries.
 - README examples show outcomes before implementation details.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "World Cup Match Predictor"
+  short_description: "Evidence-based World Cup match briefs"
+  default_prompt: "Use $siao-worldcup-match-predictor to create a current, source-labeled World Cup match prediction brief with probabilities, data gaps, risk factors, and a non-betting disclaimer."

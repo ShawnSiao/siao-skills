@@ -8,7 +8,9 @@
 
 English: [README.en.md](README.en.md)
 
-## 首发 Skill: Siao Event Map
+## 当前 Skills
+
+### Siao Event Map
 
 `siao-event-map` 是一个「事件图谱助手」。它可以把公开事件材料、截图、长文、声明、新闻链接、PDF、评论区线索，整理成：
 
@@ -24,6 +26,12 @@ English: [README.en.md](README.en.md)
 它不只适用于「吃瓜」。同一套方法也能用于复杂叙事阅读，例如梳理长篇小说的人物网络、历史事件脉络、政策资料、公司事故复盘、长篇报道事实线索。
 
 在 Codex 或 ChatGPT 等支持 `imagegen` 的环境中，`siao-event-map` 可以在完成结构化分析后调用 `$imagegen`，生成 PNG 图片版关系图、时间线图、证据分层图或阅读卡片。用户明确要求图片时，不用 SVG、HTML、Mermaid-only 或代码图替代。
+
+### Siao World Cup Match Predictor
+
+`siao-worldcup-match-predictor` 用于世界杯赛前预测和赛后复盘。它要求先核验赛程、阵容、伤停、战术、赛程压力、天气、舆论、专家观点和公开市场情绪，再给出胜平负概率、可能比分、置信度和风险因素。
+
+这个 Skill 只做足球分析，不提供下注建议、仓位建议、串关方案、盘口选择或任何保证结果的表达。
 
 ## 快速看效果
 
@@ -85,7 +93,7 @@ Claude Code 插件方式：
 
 ```bash
 git clone https://github.com/<your-github-user>/siao-skills.git
-cp -R siao-skills/skills/siao-event-map ~/.codex/skills/siao-event-map
+cp -R siao-skills/skills/<skill-name> ~/.codex/skills/<skill-name>
 ```
 
 ## Skills
@@ -93,6 +101,7 @@ cp -R siao-skills/skills/siao-event-map ~/.codex/skills/siao-event-map
 | Skill | 中文名 | 适合场景 | 状态 |
 |---|---|---|---|
 | `siao-event-map` | 事件图谱助手 | 公开事件、争议材料、长文、截图、PDF、关系图、时间线、复杂叙事阅读、图片版图解 | MVP |
+| `siao-worldcup-match-predictor` | 世界杯比赛预测助手 | 世界杯赛前预测、胜平负概率、比分预测、晋级概率、赛后预测复盘 | MVP |
 
 ## 示例提示词
 
@@ -122,6 +131,10 @@ cp -R siao-skills/skills/siao-event-map ~/.codex/skills/siao-event-map
 
 图片风格会根据材料调性选择：平淡叙事适合克制信息图，惊悚/高冲突材料适合暗色电影感关系板，家庭温暖材料适合柔和阅读卡片，男女关系错乱或身份误认材料适合分层、颜色编码的关系网。
 
+```text
+请用 $siao-worldcup-match-predictor 生成一份世界杯 A 队 vs B 队的赛前预测简报，包含胜平负概率、可能比分、证据缺口和风险因素。不要给下注建议。
+```
+
 ## 触发排查
 
 如果你问“刚才有没有使用这个 Skill”，模型只能回答上一轮是否实际加载了 Skill，不能补救上一轮。测试时请在同一条请求里显式写 `$siao-event-map`，并新开线程或重载 runtime，避免旧线程缓存旧 metadata。
@@ -135,15 +148,19 @@ siao-skills/
 ├── docs/
 │   ├── creating-skills.md
 ├── skills/
-│   └── siao-event-map/
+│   ├── siao-event-map/
+│   │   ├── SKILL.md
+│   │   ├── agents/
+│   │   │   └── openai.yaml
+│   │   └── references/
+│   │       ├── output-templates.md
+│   │       ├── safety-boundaries.md
+│   │       ├── source-credibility.md
+│   │       └── use-cases.md
+│   └── siao-worldcup-match-predictor/
 │       ├── SKILL.md
-│       ├── agents/
-│       │   └── openai.yaml
-│       └── references/
-│           ├── output-templates.md
-│           ├── safety-boundaries.md
-│           ├── source-credibility.md
-│           └── use-cases.md
+│       └── agents/
+│           └── openai.yaml
 ├── AGENTS.md
 ├── LICENSE
 └── README.md
@@ -156,3 +173,4 @@ siao-skills/
 - 大模板、案例、证据分层细则放到 `references/`，按需加载。
 - README 用中英双语、真实用例、安装命令和效果片段降低试用成本。
 - 涉及公开事件分析时，不做事实裁判，不制造人肉搜索线索，不放大未证实传闻。
+- 涉及预测时，明确数据时间戳、证据缺口、置信度和非博彩边界。
