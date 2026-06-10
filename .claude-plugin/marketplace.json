@@ -1,0 +1,21 @@
+{
+  "name": "siao-skills",
+  "owner": {
+    "name": "Siao"
+  },
+  "metadata": {
+    "description": "Structured analysis skills for public events, narratives, evidence, and visual knowledge maps.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "siao-skills",
+      "description": "Structured analysis skills for events, narratives, evidence, timelines, and relationship maps.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/siao-event-map"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Siao Event Map"
+  short_description: "Map events, narratives, evidence, and visuals"
+  default_prompt: "Use $siao-event-map to structure these materials into a summary, timeline, relationship graph, evidence layers, disputes, verification gaps, and an optional $imagegen visual if helpful."
