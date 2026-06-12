@@ -27,6 +27,17 @@ English: [README.en.md](README.en.md)
 
 在 Codex 或 ChatGPT 等支持 `imagegen` 的环境中，`siao-event-map` 可以在完成结构化分析后调用 `$imagegen`，生成 PNG 图片版关系图、时间线图、证据分层图或阅读卡片。用户明确要求图片时，不用 SVG、HTML、Mermaid-only 或代码图替代。
 
+### Siao Event Map REDSkill
+
+`siao-event-map-redskill` 是事件图谱助手的 REDSkill 专用版。它面向小红书创作服务平台的 `Red Skill` 上传限制设计，只包含 Markdown 文件，不包含 YAML、Python、Node、Shell 脚本或本地路径依赖。
+
+它适合上传到 REDSkill 后挂载在小红书笔记里，让读者复制口令到自己的 Agent 中使用。能力范围保持聚焦：
+
+- 整理公开事件、声明、截图、评论区线索和新闻链接
+- 输出材料清单、时间线、人物 / 组织关系图、证据分层、争议矩阵、信息缺口
+- 使用 Mermaid 生成可复制的 Markdown 关系图
+- 用户需要图片时，只给图片提示词或 Mermaid 源码，不假装已经生成 PNG
+
 ### Siao World Cup Match Predictor
 
 `siao-worldcup-match-predictor` 用于世界杯赛前预测和赛后复盘。它要求先核验赛程、阵容、伤停、战术、赛程压力、天气、舆论、专家观点和公开市场情绪，再给出胜平负概率、可能比分、置信度和风险因素。
@@ -101,6 +112,7 @@ cp -R siao-skills/skills/<skill-name> ~/.codex/skills/<skill-name>
 | Skill | 中文名 | 适合场景 | 状态 |
 |---|---|---|---|
 | `siao-event-map` | 事件图谱助手 | 公开事件、争议材料、长文、截图、PDF、关系图、时间线、复杂叙事阅读、图片版图解 | MVP |
+| `siao-event-map-redskill` | 事件图谱 REDSkill 版 | REDSkill 上传、小红书 Skill 挂载、Markdown-only 事件图谱、时间线、关系图、证据分层 | MVP |
 | `siao-worldcup-match-predictor` | 世界杯比赛预测助手 | 世界杯赛前预测、胜平负概率、比分预测、晋级概率、赛后预测复盘 | MVP |
 
 ## 示例提示词
@@ -123,6 +135,10 @@ cp -R siao-skills/skills/<skill-name> ~/.codex/skills/<skill-name>
 
 ```text
 根据这些政策 PDF 和新闻材料，整理这个政策从提出到实施的关键节点、相关机构和争议点。
+```
+
+```text
+请用 $siao-event-map-redskill 把这些截图、声明和链接整理成 REDSkill 可复制的事件图谱，包含材料清单、时间线、关系图、证据分层和信息缺口。不要生成图片，只给 Mermaid 和图片提示词。
 ```
 
 ```text
@@ -156,6 +172,12 @@ siao-skills/
 │   │       ├── output-templates.md
 │   │       ├── safety-boundaries.md
 │   │       ├── source-credibility.md
+│   │       └── use-cases.md
+│   ├── siao-event-map-redskill/
+│   │   ├── SKILL.md
+│   │   └── references/
+│   │       ├── evidence-policy.md
+│   │       ├── output-templates.md
 │   │       └── use-cases.md
 │   └── siao-worldcup-match-predictor/
 │       ├── SKILL.md

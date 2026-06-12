@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Siao's Agent Skills for structured analysis, visualization, predictions, and knowledge workflows.",
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
   "plugins": [
     {
@@ -15,6 +15,7 @@
       "strict": false,
       "skills": [
         "./skills/siao-event-map",
+        "./skills/siao-event-map-redskill",
         "./skills/siao-worldcup-match-predictor"
       ]
     }

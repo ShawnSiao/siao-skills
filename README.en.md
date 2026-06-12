@@ -27,6 +27,17 @@ It is not limited to online controversies. The same method can help readers map 
 
 In Codex or ChatGPT environments with `imagegen`, `siao-event-map` can call `$imagegen` after the structured analysis to create PNG relationship maps, timeline cards, evidence-layer visuals, or reading aids. When the user asks for an image, do not substitute SVG, HTML, Mermaid-only output, or code-native diagrams.
 
+### Siao Event Map REDSkill
+
+`siao-event-map-redskill` is the REDSkill-specific edition of the event map workflow. It is designed for Xiaohongshu Creator Platform `Red Skill` uploads and contains only Markdown files. It has no YAML, Python, Node, shell scripts, local path dependencies, or image-generation dependency.
+
+Use it when you want to upload a portable REDSkill package that readers can attach to a Xiaohongshu note and run in their own agent. It focuses on:
+
+- public events, statements, screenshots, comments, and news links
+- source inventories, timelines, relationship graphs, evidence layers, dispute matrices, and information gaps
+- Mermaid diagrams as portable Markdown
+- image prompts or Mermaid source when users ask for visuals, without claiming PNG generation
+
 ### Siao World Cup Match Predictor
 
 `siao-worldcup-match-predictor` creates source-labeled FIFA World Cup pre-match prediction briefs and completed-match reviews. It checks schedule, squads, injuries, tactics, rest/travel, weather, public sentiment, expert views, and public market movement before giving probabilities, likely scorelines, confidence, data gaps, and risk factors.
@@ -92,12 +103,17 @@ cp -R siao-skills/skills/<skill-name> ~/.codex/skills/<skill-name>
 | Skill | Use for | Status |
 |---|---|---|
 | `siao-event-map` | Public events, disputes, screenshots, PDFs, timelines, relationship maps, evidence credibility, complex narrative reading, image explainers | MVP |
+| `siao-event-map-redskill` | REDSkill upload, Xiaohongshu Skill attachment, Markdown-only event maps, timelines, relationship graphs, evidence layers | MVP |
 | `siao-worldcup-match-predictor` | FIFA World Cup pre-match prediction briefs, win/draw/loss probabilities, scoreline forecasts, advancement probabilities, completed-match prediction reviews | MVP |
 
 ## Example Prompts
 
 ```text
 Use $siao-worldcup-match-predictor to create a World Cup Team A vs Team B pre-match prediction brief with probabilities, likely scoreline, data gaps, and risk factors. Do not provide betting advice.
+```
+
+```text
+Use $siao-event-map-redskill to turn these screenshots, statements, and links into a REDSkill-ready event map with source inventory, timeline, relationship graph, evidence layers, and information gaps. Do not generate images; provide Mermaid and an image prompt only.
 ```
 
 ## Principles
