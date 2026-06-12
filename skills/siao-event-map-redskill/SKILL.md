@@ -43,9 +43,10 @@ This version intentionally stays inside REDSkill's current practical limits:
 1. Inventory every material the user provides: text, image, screenshot, link, PDF, statement, comment, document, or quoted passage.
 2. Assign stable source labels such as `用户材料 A`, `截图 1`, `声明 2026-06-12`, `新闻链接 2`.
 3. Preserve uncertainty. For screenshots or OCR text, mark unclear time, account, platform, crop, or missing context.
-4. If links are supplied or the event is recent, verify with public sources when the runtime can browse. Prefer primary sources, official statements, court/regulator/company records, direct posts, and established news reports.
-5. Treat anonymous reposts, marketing-account summaries, forum hearsay, and comment-section claims as claims or leads, not facts.
-6. Remove or generalize private personal information: phone numbers, addresses, ID numbers, private accounts, minors' identifying data, doxxing clues, and irrelevant intimate details.
+4. Browse only when the user explicitly asks for external verification, supplies real external links, or the task depends on current public confirmation. Prefer primary sources, official statements, court/regulator/company records, direct posts, and established news reports.
+5. If the material appears synthetic, fictional, offline, or pasted without a request for public verification, do not search; state that no public verification was performed when relevant and continue from the supplied materials.
+6. Treat anonymous reposts, marketing-account summaries, forum hearsay, and comment-section claims as claims or leads, not facts.
+7. Remove or generalize private personal information: phone numbers, addresses, ID numbers, private accounts, minors' identifying data, doxxing clues, and irrelevant intimate details.
 
 For stricter source rating language, read `references/evidence-policy.md` when available.
 
